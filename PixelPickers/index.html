@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>픽셀피커즈 · Pixel Pickers | VicKidz Studio</title>
+<link rel="icon" href="duck.svg"><link rel="stylesheet" href="site.css">
+<script>
+const preset=new URLSearchParams(location.search).get('lang')||location.hash.slice(-2);
+document.documentElement.lang=['ko','en'].includes(preset)?preset:navigator.language.startsWith('ko')?'ko':'en'
+</script><link rel="stylesheet" href="../fonts/type.css"></head><body>
+<header><a class="brand" href="../index.html" data-local><img src="../brand.svg" alt="">VicKidz Studio</a>
+<div class="nav"><a href="mailto:VicKidz.cs@gmail.com?subject=Pixel%20Pickers"><span lang="ko">문의하기</span><span lang="en">Contact</span></a><button id="lang"><span lang="ko">EN</span><span lang="en">한국어</span></button></div></header>
+<main>
+<section class="hero"><div class="intro"><h1><img class="logo" src="logo.svg" alt="Pixel Pickers · 픽셀피커즈"></h1>
+<p lang="ko">파란 블록 뒤에 노란 블록이 쏙.<br>어떤 색부터 보내야 길이 열릴까요?</p>
+<p lang="en">A yellow block hides behind a blue one.<br>Which color will you send first?</p></div>
+<div class="stage"><h2><span lang="ko">누구랑 같이 할까요?</span><span lang="en">Pick your helper</span></h2>
+<img id="friend" alt="" width="320" style="height:auto" src="duck.svg">
+<div class="choices"><button data-id="duck" aria-pressed="true"><span lang="ko">오리</span><span lang="en">Duck</span></button><button data-id="penguin" aria-pressed="false"><span lang="ko">펭귄</span><span lang="en">Penguin</span></button><button data-id="mouse" aria-pressed="false"><span lang="ko">생쥐</span><span lang="en">Mouse</span></button><button data-id="bot" aria-pressed="false"><span lang="ko">로봇</span><span lang="en">Robot</span></button></div></div></section>
+<section class="pick"><div lang="ko"><h2>픽셀피커즈</h2><p>색을 고르면 친구들이 같은 색 블록을 하나씩 주워 와요.<br>기다릴 자리가 꽉 차기 전에 그림을 비워 보세요.</p></div>
+<div lang="en"><h2>Pixel Pickers</h2><p>Choose a color and your helpers will collect matching blocks.<br>Clear the picture before you run out of waiting spots.</p></div>
+<a class="pill" href="mailto:VicKidz.cs@gmail.com?subject=Pixel%20Pickers"><span lang="ko">게임 문의</span><span lang="en">Game support</span> ↗</a></section></main>
+<script>
+const buttons=document.querySelectorAll('[data-id]');
+buttons.forEach(b=>b.onclick=()=>{buttons.forEach(c=>c.setAttribute('aria-pressed',String(b===c)));document.querySelector('#friend').src=b.dataset.id+'.svg'})
+</script>
+<footer><span>© VicKidz Studio</span><nav class="nav"><a data-local href="index.html"><span lang="ko">게임 소개</span><span lang="en">Game</span></a><a data-local href="privacy.html"><span lang="ko">개인정보처리방침</span><span lang="en">Privacy policy</span></a><a data-local href="privacy/delete.html"><span lang="ko">데이터 삭제</span><span lang="en">Delete data</span></a></nav></footer>
+<script>
+function localize(){
+ const l=document.documentElement.lang;
+ document.querySelectorAll('[data-local]').forEach(a=>{const url=new URL(a.href);url.searchParams.set('lang',l);a.href=url.href});
+ document.title=(l==='ko'?'픽셀피커즈':'Pixel Pickers')+' | VicKidz Studio'
+}
+document.getElementById('lang').onclick=()=>{
+ const l=document.documentElement.lang==='ko'?'en':'ko';document.documentElement.lang=l;localize();
+ const url=new URL(location.href);url.searchParams.set('lang',l);url.hash='';try{history.replaceState(null,'',url)}catch{}
+};localize()
+</script></body></html>

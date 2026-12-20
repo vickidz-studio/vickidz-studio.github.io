@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="worker-art" viewBox="0 0 320 264" ><style>.paper-edge{stroke:#3b2b44;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}.paper-rim{fill:#fff1dc;stroke:#fff1dc;stroke-width:14;stroke-linejoin:round}.crease{fill:none;stroke-width:2.6}.art-shadow{fill:#39223c;opacity:.14}</style>
+    <ellipse class="art-shadow" cx="117" cy="220" rx="69" ry="10"/>
+    <ellipse class="art-shadow" cx="242" cy="220" rx="45" ry="8"/>
+    <path class="paper-rim" d="M195 152 L230 134 L273 151 V204 L240 223 L195 208Z"/><g class="paper-edge">
+    <path fill="#9bd4dd" d="M195 154 Q195 150 200 148 L226 135 Q230 133 235 135 L268 148 Q273 150 273 154 L239 168 Q237 169 235 168Z"/>
+    <path fill="#6aaebf" d="M195 154 L235 168 Q237 169 239 168 V222 Q237 224 232 222 L199 210 Q195 208 195 203Z"/>
+    <path fill="#50889f" d="M239 168 L273 154 V200 Q273 204 269 206 L242 222 Q240 223 239 222Z"/>
+  </g>
+    <g class="drawn-hop"><g class="drawn-idle ">
+      
+    <path class="paper-rim" d="M56 135 C56 117 59 98 65 83 C75 59 91 46 112 45 C137 44 153 53 164 68 C175 82 179 105 178 133 C185 143 191 155 193 168 C195 178 187 183 176 176 C172 187 165 195 155 201 C168 211 167 219 156 219 H80 C66 218 67 210 78 200 C69 194 63 185 59 174 C48 181 38 181 36 171 C35 160 46 143 56 135Z"/>
+    <g class="paper-edge">
+      <path fill="#eea965" d="M78 200 C86 195 98 197 103 202 C109 208 112 217 102 219 H80 C66 218 67 210 78 200Z M128 202 C135 197 148 196 155 201 C168 211 167 219 156 219 H138 C129 219 126 211 128 202Z"/>
+      <path fill="#8494bf" d="M63 130 C51 135 35 158 36 171 C38 181 48 181 59 174 C65 170 71 163 74 155Z M162 123 C177 126 190 151 193 168 C195 178 187 183 176 176 C169 171 163 165 159 155Z"/>
+      <path fill="#6075a1" d="M56 135 C56 117 59 98 65 83 C75 59 91 46 112 45 C137 44 153 53 164 68 C175 82 179 105 178 133 C179 151 180 164 176 176 C171 195 149 208 118 208 C84 208 64 196 59 174 C56 163 55 148 56 135Z"/>
+      <path fill="#fff0d9" d="M72 146 C72 124 77 104 89 95 C98 88 108 89 116 95 C125 88 136 87 145 95 C157 105 163 124 163 147 C163 180 148 199 118 199 C87 199 72 183 72 146Z"/>
+      <path fill="#eea965" d="M105 130 C109 125 122 123 131 128 C137 130 138 134 133 140 L123 149 Q119 153 115 149 C110 144 103 135 105 130Z"/>
+    </g>
+    <g class="drawn-eyes" fill="#3b2b44">
+    <ellipse cx="98" cy="117" rx="4.5" ry="6.1"/>
+    <ellipse cx="139" cy="117" rx="4.5" ry="6.1"/>
+  </g>
+    </g></g>
+  </svg>

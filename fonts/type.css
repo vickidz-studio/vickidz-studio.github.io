@@ -1,0 +1,16 @@
+@font-face{font-family:PPBody;src:url(PretendardVariable.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Jua;src:url(Jua-Regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+body,body .doc{font-family:PPBody,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:450;letter-spacing:-.012em}
+body .doc{line-height:1.85;letter-spacing:-.008em}
+body .doc h1,body .doc h2{font-family:PPBody,sans-serif;letter-spacing:-.035em;font-weight:750}
+body .doc h2{margin-top:34px}
+body .doc li{margin:5px 0}
+body .doc ul,body .doc ol{padding-inline-start:1.45em}
+.hero h1,.brand,body .game h3,body #about .motto,footer b,footer .wrap>span,body h2{font-family:Fredoka,PPBody,sans-serif}
+html:lang(ko) body h2:not(.doc h2),html:lang(ko) .game.pickers h3,html:lang(ko) body #about .translation{font-family:Jua,PPBody,sans-serif;font-weight:400;letter-spacing:-.018em}
+body .game p,body .pick p,body .intro p{text-wrap:pretty;line-height:1.58}
+body .intro p{font-weight:600}
+html:lang(ko) .stage h2{font-size:24px}
+html:lang(ko) .pick h2{font-size:32px}
+body .pill,body .links,body .nav,body .choices button{font-weight:650}
+@media(max-width:650px){html:lang(ko) .stage h2{font-size:21px}html:lang(ko) .pick h2{font-size:26px}body .choices button{font-size:14px}body .doc{font-size:16px}}

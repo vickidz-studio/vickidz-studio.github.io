@@ -19,7 +19,9 @@ dialog{width:min(940px,94%);color:inherit;border:0;border-radius:28px;padding:28
 @media(max-width:850px){.hero{min-height:410px}nav{height:92px}.links{gap:20px}.brand{width:60px}h1{font-size:10.2vw}.hero{padding-left:0}.buddy{right:-4%}.shots img{width:42%}}
 @media(max-width:650px){.wrap{width:88%}nav{height:80px}.brand{width:52px}.links{gap:17px;font-size:15px}.links .pill{padding:8px 13px;font-size:14px}.links .pill svg,#locale svg{display:none}#locale{font-size:14px}:lang(ko) .links,:lang(ko) .links .pill{font-size:14px}.hero{flex-direction:column;text-align:center;padding:32px 0 20px;min-height:0}h1{font-size:clamp(76px,20.5vw,103px)}.hero .pill{margin-top:24px}.solid{padding:11px 21px;font-size:16px}.buddy{position:relative;inset:auto;transform:none;width:106%;max-width:420px;margin-top:10px}.clouds{height:68px;width:150%;left:-25%}.sky{width:185%;left:-42%}main{padding:33px 0 54px}#catalog{margin:22px 0 54px}.game{flex-direction:column-reverse;gap:32px;text-align:center;border-radius:26px;padding:38px 18px 32px}.art{width:68%}.art:after{font-size:35px;text-shadow:-215px 74px #ffbd4a}.game .copy{width:100%}.game p{font-size:16px}.tag{justify-content:center}.game .pill{margin-top:20px}#about{grid-template-columns:1fr;padding:0;gap:16px}#about p{font-size:18px}footer .links{gap:15px}.shots img{width:77%}dialog{padding:16px}dialog h3{font-size:25px}:lang(ko) h2{font-size:29px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-html:lang(en) #about .translation{display:none}#about p.motto{font-size:clamp(23px,3vw,36px);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}#about .translation{margin:10px 0 0;word-break:keep-all}</style></head>
+html:lang(en) #about .translation{display:none}#about p.motto{font-size:clamp(23px,3vw,36px);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}#about .translation{margin:10px 0 0;word-break:keep-all}.pickers .art img{width:113%}.pickers .art:before{display:none}.pickers .tag{color:#175557}.pickers .tag:before{background:#03857e}
+footer .wrap{flex-wrap:wrap;gap:18px}footer .links{flex-wrap:wrap;gap:10px 20px}footer .links b{font-weight:600}
+</style><link rel="stylesheet" href="fonts/type.css"></head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -42,26 +44,35 @@ html:lang(en) #about .translation{display:none}#about p.motto{font-size:clamp(23
 <h2 id="games"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff5674" d="M1 8h4V4h8v4h6V4h8v4h4v9h-4v4h-4v4h-4v4h-6v-4H9v-4H5v-4H1z"/><path fill="#ffbfc7" d="M6 9h6v3H6z"/></svg><span data-ko="게임">Our games</span></h2>
 <div id="catalog"></div>
 <section id="about"><h2 data-ko="스튜디오 소개">About us</h2><div><p class="motto" lang="en">Big Kids. Little Victories.</p><p lang="ko" class="translation">다 큰 아이들의 소소한 기쁨.</p><a href="mailto:VicKidz.cs@gmail.com">VicKidz.cs@gmail.com ↗</a></div></section></main>
-<footer><div class="wrap"><span>© VicKidz Studio</span><div class="links"><a href="/TangramHush/privacy.html" data-ko="개인정보처리방침">Privacy policy</a><a href="/TangramHush/privacy/delete.html" data-ko="데이터 삭제">Data deletion</a></div></div></footer>
+<footer><div class="wrap"><span>© VicKidz Studio</span><div class="links"><b>Pixel Pickers</b><a href="PixelPickers/privacy.html" data-ko="개인정보처리방침">Privacy policy</a><a href="PixelPickers/privacy/delete.html" data-ko="데이터 삭제">Data deletion</a></div><div class="links"><b>Tangram Hush</b><a href="/TangramHush/privacy.html" data-ko="개인정보처리방침">Privacy policy</a><a href="/TangramHush/privacy/delete.html" data-ko="데이터 삭제">Data deletion</a></div></div></footer>
 <dialog aria-labelledby="title"><div class="bar"><h3 id="title"></h3><button class="close" aria-label="Close">×</button></div><div class="shots"></div></dialog>
 <script>
 const games=[{
+ name:'Pixel Pickers',art:'PixelPickers/logo.svg',paper:'#b8f2e9',page:'PixelPickers/index.html',
+ ko:['색깔 블록 퍼즐','어떤 색부터 보낼까요?\n오리들이 같은 색 블록을 주워 와요.'],
+ en:['Color puzzle','Pick a color and send your ducks to collect matching blocks.']
+},{
  name:'Tangram Hush',art:'cat.png',paper:'#fff0d5',
  en:['Puzzle · Android','For those quiet moments when you just feel like doing a puzzle.\nA tangram, maybe. Or a jigsaw now and then.'],
  ko:['퍼즐 · Android','조용히 퍼즐이나 좀 하고 싶을 때.\n칠교놀이도 좋고, 가끔은 직소 퍼즐도 좋고.'],
  shots:['01-figure.png','02-block.png','04-angular.png','03-jigsaw.png']
 }];
 const $=s=>document.querySelector(s), modal=$('dialog'), toggle=$('#locale');
-let lang=navigator.language.startsWith('ko')?'ko':'en';
+const preferred=new URLSearchParams(location.search).get('lang');let lang=['ko','en'].includes(preferred)?preferred:navigator.language.startsWith('ko')?'ko':'en';
 const labels=[...document.querySelectorAll('[data-ko]')];labels.forEach(el=>el.dataset.en=el.textContent);
 function render(){
- const ko=lang==='ko';document.documentElement.lang=lang;labels.forEach(el=>el.textContent=el.dataset[lang]);
+ document.querySelectorAll('footer a[href^="PixelPickers/"]').forEach(a=>a.href=a.getAttribute('href').split('?')[0]+'?lang='+lang);const ko=lang==='ko';document.documentElement.lang=lang;labels.forEach(el=>el.textContent=el.dataset[lang]);
  toggle.querySelector('span').textContent=ko?'EN':'KO';toggle.setAttribute('aria-label',ko?'English':'한국어');
  $('.close').setAttribute('aria-label',ko?'닫기':'Close');
  $('#catalog').replaceChildren(...games.map(g=>{
  const el=document.createElement('article');el.className='game';el.style.setProperty('--paper',g.paper);
  el.innerHTML='<div class="copy"><div class="tag"></div><h3></h3><p></p><button class="pill solid"><span></span><svg><use href="#arrow"/></svg></button></div><div class="art"><img alt=""></div>';
  el.querySelector('.tag').textContent=g[lang][0];el.querySelector('h3').textContent=g.name;el.querySelector('p').textContent=g[lang][1];el.querySelector('img').src=g.art;
+ if(g.page){
+ el.classList.add('pickers');
+ el.querySelector('h3').textContent=ko?'픽셀피커즈':g.name;
+ const link=document.createElement('a');link.className='pill solid';link.href=g.page+'?lang='+lang;link.textContent=ko?'게임 소개 →':'Explore game →';el.querySelector('button').replaceWith(link);
+ return el}
  el.querySelector('span').textContent=ko?'게임 화면 보기':'View screenshots';
  el.querySelector('button').onclick=()=>{ $('#title').textContent=g.name;$('.shots').replaceChildren(...g.shots.map((src,i)=>{const img=new Image();img.src=src;img.alt=g.name+(ko?' 게임 화면 ':' screenshot ')+(i+1);return img}));modal.showModal();$('.shots').scrollLeft=0;};
  if(g.url){const link=document.createElement('a');link.href=g.url;link.textContent='Google Play ↗';link.style.marginInlineStart='16px';el.querySelector('.copy').append(link)}
