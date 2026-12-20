@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VicKidz Studio</title><meta name="description" content="Independent game studio. Explore games from VicKidz Studio and get in touch.">
+<link rel="icon" href="brand.svg"><link rel="preload" as="font" href="fredoka.woff2" crossorigin>
+<style>
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;color:#20234e;font:500 18px/1.55 Fredoka,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}button{border:none;background:none;padding:0}a,button{transition:transform .2s,color .2s}a:hover,button:hover{transform:translateY(-3px);color:#4b47c5}a:focus-visible,button:focus-visible{outline:3px solid #ff7286;outline-offset:4px}
+.wrap{width:min(1120px,86%);margin:auto}header{position:relative;background:linear-gradient(165deg,#ccefff,#a1dcff 75%,#c9efff);isolation:isolate;overflow:hidden}
+nav,.links,.pill,.bar,h2,footer .wrap{display:flex;align-items:center}nav,footer .wrap,.bar{justify-content:space-between}nav{height:108px;position:relative;z-index:2}.brand{display:block;width:76px}.links{gap:38px;font-weight:600}.pill{display:inline-flex;gap:12px;background:white;border-radius:40px;padding:12px 24px;font-weight:600}.links svg,.pill svg{width:21px;height:21px}#locale{display:flex;align-items:center;gap:7px;font-size:16px}.world{fill:none;stroke:currentColor;stroke-width:1.8}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(485px,40vw,565px);padding:10px 0 95px 4%}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(84px,9.65vw,142px);font-weight:700;line-height:.89;letter-spacing:-.042em}
+h1 span{color:#4750cb}h1 b{color:#ff586d}.solid{color:white;background:#22244e;padding:15px 27px;gap:20px}.solid:hover{color:#aeffea}.hero .pill{margin-top:36px}.buddy{width:57%;position:absolute;right:-1%;top:42%;transform:translateY(-50%);pointer-events:none}.buddy img{width:100%;display:block}
+.sky{width:100%;height:100%;position:absolute;inset:0;z-index:-1}.clouds{width:100%;height:clamp(80px,10vw,180px);position:absolute;left:0;bottom:-2px;z-index:-1}
+main{padding:48px 0 86px}h2{font-size:clamp(36px,4vw,53px);line-height:1.1;letter-spacing:-.026em;gap:16px;font-weight:650}h2 svg{width:.9em;height:.9em}#catalog{display:grid;gap:30px;margin:32px 0 90px}.game{position:relative;border-radius:36px;padding:clamp(38px,5vw,72px);overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:380px;background:var(--paper)}.game .copy{width:55%;z-index:1}.tag{font-size:16px;display:flex;align-items:center;gap:9px;color:#7b4934}.tag:before{content:"";width:10px;height:10px;border-radius:50%;background:#ff8a45}h3{font-size:clamp(39px,5vw,70px);line-height:1.1;letter-spacing:-.035em;margin:13px 0}.game p{white-space:pre-line;line-height:1.6;color:#534d60}.game .pill{margin-top:28px}.art{width:39%;position:relative;display:grid;place-items:center}.art img{width:85%;z-index:1}.art:before{content:"";position:absolute;width:100%;aspect-ratio:1;border-radius:50%;background:#fff9eab0}.art:after{content:"✦";position:absolute;right:-1%;top:9%;font-size:54px;color:white;text-shadow:-335px 128px #ffbb4c}
+#about{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;padding:0 3%}#about p{font-size:21px}#about a{display:inline-block;margin-top:18px;color:#494cc0;font-weight:600}footer{background:#f3f5ff;font-size:15px}footer .wrap{padding:32px 0;gap:18px;flex-wrap:wrap}footer .links{gap:24px}
+dialog{width:min(940px,94%);color:inherit;border:0;border-radius:28px;padding:28px;overscroll-behavior:contain}dialog::backdrop{background:#181737a6}dialog h3{font-size:32px}.close{background:#f0f3fc;border-radius:50%;width:42px;height:42px;font-size:26px}.shots{display:flex;gap:14px;overflow:auto;scroll-snap-type:x mandatory;padding:14px 0}.shots img{width:calc(25% - 11px);border-radius:14px;scroll-snap-align:start;object-fit:contain}body:has(dialog[open]){overflow:hidden}
+:lang(ko) .links,:lang(ko) .pill{font-size:16px;font-weight:700}:lang(ko) h2{font-size:36px}:lang(ko) #about p{font-size:18px}
+@media(max-width:850px){.hero{min-height:410px}nav{height:92px}.links{gap:20px}.brand{width:60px}h1{font-size:10.2vw}.hero{padding-left:0}.buddy{right:-4%}.shots img{width:42%}}
+@media(max-width:650px){.wrap{width:88%}nav{height:80px}.brand{width:52px}.links{gap:17px;font-size:15px}.links .pill{padding:8px 13px;font-size:14px}.links .pill svg,#locale svg{display:none}#locale{font-size:14px}:lang(ko) .links,:lang(ko) .links .pill{font-size:14px}.hero{flex-direction:column;text-align:center;padding:32px 0 20px;min-height:0}h1{font-size:clamp(76px,20.5vw,103px)}.hero .pill{margin-top:24px}.solid{padding:11px 21px;font-size:16px}.buddy{position:relative;inset:auto;transform:none;width:106%;max-width:420px;margin-top:10px}.clouds{height:68px;width:150%;left:-25%}.sky{width:185%;left:-42%}main{padding:33px 0 54px}#catalog{margin:22px 0 54px}.game{flex-direction:column-reverse;gap:32px;text-align:center;border-radius:26px;padding:38px 18px 32px}.art{width:68%}.art:after{font-size:35px;text-shadow:-215px 74px #ffbd4a}.game .copy{width:100%}.game p{font-size:16px}.tag{justify-content:center}.game .pill{margin-top:20px}#about{grid-template-columns:1fr;padding:0;gap:16px}#about p{font-size:18px}footer .links{gap:15px}.shots img{width:77%}dialog{padding:16px}dialog h3{font-size:25px}:lang(ko) h2{font-size:29px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cloud" viewBox="0 0 190 60"><path d="M0 60Q2 36 32 38C31 9 74-17 99 22Q131 14 139 42Q177 34 190 60Z" fill="white"/></symbol>
+</defs></svg>
+<header id="home">
+<svg class="sky" viewBox="0 0 1440 670" preserveAspectRatio="none" aria-hidden="true">
+<use href="#cloud" x="-74" y="149" width="227" height="75" opacity=".67"/><use href="#cloud" x="612" y="145" width="135" height="44" opacity=".65"/><use href="#cloud" x="1285" y="232" width="225" height="73" opacity=".72"/><use href="#cloud" x="-65" y="431" width="172" height="56" opacity=".6"/>
+<path d="M680 370q0 12 13 12-13 0-13 13 0-13-13-13 13 0 13-12M140 300q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14" fill="white"/></svg>
+<svg class="clouds" viewBox="0 0 1440 146" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 65Q56 7 137 90Q213 60 266 105Q356 54 453 103Q518 77 592 116Q666 63 742 89Q826 50 877 106Q939 59 1010 87Q1100 44 1170 99Q1242 37 1310 65Q1360-12 1440 14V147H0Z" fill="#def5ff"/>
+<path d="M0 20Q103 1 143 85Q217 47 282 115Q352 91 408 121Q491 77 568 117Q658 94 720 129Q807 77 892 113Q946 86 995 116Q1084 52 1166 97Q1240 44 1304 91Q1359 34 1440 46V147H0Z" fill="#fff"/></svg>
+<nav class="wrap"><a href="#home" aria-label="VicKidz Studio"><img class="brand" src="brand.svg" alt="VicKidz"></a>
+<div class="links"><a href="#games" data-ko="게임">Games</a><a href="#about" data-ko="소개">About</a><a class="pill" href="mailto:VicKidz.cs@gmail.com"><svg class="world" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg><span data-ko="문의">Contact</span></a>
+<button id="locale"><svg class="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>KO</span></button></div></nav>
+<div class="hero wrap"><div><h1>VicKidz<br><span>Studio</span><b>.</b></h1>
+<a class="pill solid" href="#games"><span data-ko="게임 둘러보기">Explore games</span><svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a></div>
+<div class="buddy"><img alt="" src="buddy.svg" width="620" height="470" style="height:auto"></div></div></header>
+<main class="wrap">
+<h2 id="games"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff5674" d="M1 8h4V4h8v4h6V4h8v4h4v9h-4v4h-4v4h-4v4h-6v-4H9v-4H5v-4H1z"/><path fill="#ffbfc7" d="M6 9h6v3H6z"/></svg><span data-ko="게임">Our games</span></h2>
+<div id="catalog"></div>
+<section id="about"><h2 data-ko="스튜디오 소개">About us</h2><div><p data-ko="VicKidz는 독립 게임 스튜디오예요. 어른이 된 지금도 게임 앞에선 여전히 어린아이 같은 마음으로 게임을 만듭니다.">VicKidz is an independent game studio. We make games for the kid in us who still wants one more turn.</p><a href="mailto:VicKidz.cs@gmail.com">VicKidz.cs@gmail.com ↗</a></div></section></main>
+<footer><div class="wrap"><span>© VicKidz Studio</span><div class="links"><a href="/TangramHush/privacy.html" data-ko="개인정보처리방침">Privacy policy</a><a href="/TangramHush/privacy/delete.html" data-ko="데이터 삭제">Data deletion</a></div></div></footer>
+<dialog aria-labelledby="title"><div class="bar"><h3 id="title"></h3><button class="close" aria-label="Close">×</button></div><div class="shots"></div></dialog>
+<script>
+const games=[{
+ name:'Tangram Hush',art:'cat.png',paper:'#fff0d5',
+ en:['Puzzle · Android','For those quiet moments when you just feel like doing a puzzle.\nA tangram, maybe. Or a jigsaw now and then.'],
+ ko:['퍼즐 · Android','조용히 퍼즐이나 좀 하고 싶을 때.\n칠교놀이도 좋고, 가끔은 직소 퍼즐도 좋고.'],
+ shots:['01-figure.png','02-block.png','04-angular.png','03-jigsaw.png']
+}];
+const $=s=>document.querySelector(s), modal=$('dialog'), toggle=$('#locale');
+let lang=navigator.language.startsWith('ko')?'ko':'en';
+const labels=[...document.querySelectorAll('[data-ko]')];labels.forEach(el=>el.dataset.en=el.textContent);
+function render(){
+ const ko=lang==='ko';document.documentElement.lang=lang;labels.forEach(el=>el.textContent=el.dataset[lang]);
+ toggle.querySelector('span').textContent=ko?'EN':'KO';toggle.setAttribute('aria-label',ko?'English':'한국어');
+ $('.close').setAttribute('aria-label',ko?'닫기':'Close');
+ $('#catalog').replaceChildren(...games.map(g=>{
+ const el=document.createElement('article');el.className='game';el.style.setProperty('--paper',g.paper);
+ el.innerHTML='<div class="copy"><div class="tag"></div><h3></h3><p></p><button class="pill solid"><span></span><svg><use href="#arrow"/></svg></button></div><div class="art"><img alt=""></div>';
+ el.querySelector('.tag').textContent=g[lang][0];el.querySelector('h3').textContent=g.name;el.querySelector('p').textContent=g[lang][1];el.querySelector('img').src=g.art;
+ el.querySelector('span').textContent=ko?'게임 화면 보기':'View screenshots';
+ el.querySelector('button').onclick=()=>{ $('#title').textContent=g.name;$('.shots').replaceChildren(...g.shots.map((src,i)=>{const img=new Image();img.src=src;img.alt=g.name+(ko?' 게임 화면 ':' screenshot ')+(i+1);return img}));modal.showModal();$('.shots').scrollLeft=0;};
+ if(g.url){const link=document.createElement('a');link.href=g.url;link.textContent='Google Play ↗';link.style.marginInlineStart='16px';el.querySelector('.copy').append(link)}
+ return el}));
+}
+toggle.onclick=()=>{lang=lang==='ko'?'en':'ko';render()};$('.close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal&& !modal.matches(':hover'))modal.close()};render();
+</script></body></html>
